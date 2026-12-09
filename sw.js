@@ -1,0 +1,4 @@
+const base=self.registration.scope,key='mg5:'+base+':717080a4e9a3',files=["180.png","192.png","512.png","","manifest.webmanifest","mask.png","study.js","style.css","management/data.json","management/","math/data.json","math/","microeconomics/data.json","microeconomics/","philosophy/data.json","philosophy/","profession/data.json","profession/"].map(x=>new URL(x,base).href)
+self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))
+self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mg5:'+base+':')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
+self.onfetch=e=>{if(e.request.method==='GET'&&files.includes(e.request.url))e.respondWith(caches.open(key).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))}
