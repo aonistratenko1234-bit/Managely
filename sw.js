@@ -1,4 +1,31 @@
-const base=self.registration.scope,key='mg5:'+base+':717080a4e9a3',files=["180.png","192.png","512.png","","manifest.webmanifest","mask.png","study.js","style.css","management/data.json","management/","math/data.json","math/","microeconomics/data.json","microeconomics/","philosophy/data.json","philosophy/","profession/data.json","profession/"].map(x=>new URL(x,base).href)
-self.oninstall=e=>e.waitUntil(caches.open(key).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mg5:'+base+':')&&k!==key).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
-self.onfetch=e=>{if(e.request.method==='GET'&&files.includes(e.request.url))e.respondWith(caches.open(key).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)))}
+const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v3';
+const shell=['./','./index.html','./modules.css','./manifest.webmanifest','./192.png','./512.png','./mask.png','./180.png'];
+const address=path=>new URL(path,scope).href;
+
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const response=await fetch(address('./index.html'),{cache:'reload'});
+ if(!response.ok)throw Error('Managely index unavailable');
+ const html=await response.clone().text();
+ const source=html.match(/<script type="application\/json" id="subject-registry">([\s\S]*?)<\/script>/);
+ if(!source)throw Error('Missing subject registry');
+ const paths=Object.values(JSON.parse(source[1])).map(subject=>subject.dataFile);
+ const cache=await caches.open(key);
+ await cache.addAll([...new Set([...shell,...paths])].filter(path=>path!=='./'&&path!=='./index.html').map(path=>new Request(address(path),{cache:'reload'})));
+ await cache.put(address('./index.html'),response.clone());
+ await cache.put(address('./'),response);
+ await self.skipWaiting();
+})()));
+
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==key)await caches.delete(name);
+ await self.clients.claim();
+})()));
+
+self.addEventListener('fetch',event=>{
+ const request=event.request,u=new URL(request.url);
+ if(request.method!=='GET'||!u.href.startsWith(scope))return;
+ event.respondWith((async()=>{
+  const cache=await caches.open(key);
+  return await cache.match(request,{ignoreSearch:true})||fetch(request);
+ })());
+});
