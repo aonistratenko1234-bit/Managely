@@ -16,3 +16,8 @@
 .comparison td,.comparison th{padding:7px;border:1px solid #d5c9c4;overflow-wrap:anywhere;vertical-align:top}
 .graph-figure{margin:14px 0}.study-graph{display:block;width:min(100%,520px);height:auto;font:11px system-ui}
 .response-plan{margin:12px 0}
+.task-image{margin:14px 0}
+.task-image a{display:inline-block;max-width:100%;padding:0}
+.task-image img{display:block;width:auto;max-width:100%;height:auto;max-height:290px;object-fit:contain;object-position:left;border:1px solid #e8ddda;border-radius:8px;background:#fff;padding:6px}
+.task-image figcaption{font-size:.875rem;color:#615868}
+.task-hint{margin:10px 0;padding:10px 14px;background:#f6f3ef}

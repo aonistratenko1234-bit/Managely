@@ -288,6 +288,17 @@ function formulaBox(ticket){
  return ticket.formula?'<aside><b>'+esc(ticket.formula)+'</b><ul>'+(ticket.conditions??[]).map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul></aside>':'';
 }
 const argumentFields=[['thesis','Тезис'],['argument','Аргумент'],['counterargument','Контраргумент'],['synthesis','Вывод с учётом возражения']];
+function taskImage(ticket){
+ const asset=ticket.image;
+ if(!asset||!/^\.\/assets\/math\/[a-z0-9-]+\.png$/.test(asset.src))return '';
+ const src=esc(asset.src);
+ return '<figure class="task-image"><a href="'+src+'" target="_blank" rel="noopener" aria-label="Открыть условие крупным планом">'
+  +'<img loading="lazy" decoding="async" src="'+src+'" alt="'+esc(asset.alt)+'"></a>'
+  +'<figcaption>'+(asset.kind==='source'?'Фрагмент исходного PDF':'Формула задания')+' · нажми, чтобы увеличить</figcaption></figure>';
+}
+function ticketHint(ticket){
+ return ticket.hint?'<details class="task-hint"><summary>Подсказка</summary><p>'+esc(ticket.hint)+'</p></details>':'';
+}
 function renderTicket(ticket){
  if(!ticket.type)return card(ticket);
  const {n}=ticket;
@@ -321,7 +332,7 @@ function renderTicket(ticket){
  const follow=followUps(ticket).map(item=>'<details><summary>'+esc(item.question)+'</summary><p>'+esc(item.answer)+'</p></details>').join('');
  return '<div class="typed-ticket" data-ticket="'+n+'"><label><input type="checkbox" '+(studied.has(n)?'checked':'')+' onchange="study('+n+',this.checked)"> Тема изучена</label>'
   +'<label><input type="checkbox" '+(marked.has(n)?'checked':'')+' onchange="mark('+n+',this.checked)"> На повтор</label><p>'+esc(ticket.prompt)+'</p>'
-  +responsePlan(ticket)+body+sourceLink(ticket.source)+follow+'</div>';
+  +taskImage(ticket)+responsePlan(ticket)+ticketHint(ticket)+body+sourceLink(ticket.source)+follow+'</div>';
 }
 const closeEnough=(actual,expected)=>Number.isFinite(actual)&&Math.abs(actual-expected)<=1e-8*Math.max(1,Math.abs(expected));
 function feedback(form){
@@ -412,7 +423,7 @@ function mode(m){
  if(m===1){start(list);return}
  const ticket=shuffle(list.filter(r=>r.n!==last))[0]||list[0];last=ticket.n;
  const items=followUps(ticket),item=items[Math.floor(Math.random()*items.length)];
- const prompt=ticket.type?'<p>'+esc(ticket.prompt)+'</p>':'';
+ const prompt=ticket.type?'<p>'+esc(ticket.prompt)+'</p>'+taskImage(ticket):'';
  o.innerHTML='<article><small>БИЛЕТ '+ticket.n+'</small><h2>'+esc(ticket.title)+'</h2>'+prompt
   +(responsePlan(ticket)||(ticket.type?'Сформулируй ход решения и объясни свой вывод.':'Дай определение, объясни механизм и приведи собственный пример.'))
   +(item?'<aside>'+esc(item.question)+'</aside>':'')+'<details><summary>Сверить с разбором</summary>'+renderTicket(ticket)
@@ -434,7 +445,7 @@ function ask(){
  const r=list[pos],quiz=ticketQuiz(r),order=shuffle(quiz.options.map((_,i)=>i));
  correct=order.indexOf(quiz.correct);
  o.innerHTML='<article><small>ВОПРОС '+(pos+1)+' / '+list.length+'</small><progress max="'+list.length+'" value="'+pos+'"></progress>'
-  +(r.e?'<p>'+esc(r.e)+'</p>':'')+(r.type==='graph_analysis'?graphFigure(r.graph):'')
+  +(r.e?'<p>'+esc(r.e)+'</p>':'')+taskImage(r)+(r.type==='graph_analysis'?graphFigure(r.graph):'')
   +'<h3>'+esc(quiz.question)+'</h3>'+order.map((id,i)=>'<button class="option" onclick="checkAnswer('+i+')">'+esc(quiz.options[id])+'</button>').join('')+'<section></section></article>';
 }
 function checkAnswer(i){
