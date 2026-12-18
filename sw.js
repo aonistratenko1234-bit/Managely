@@ -1,5 +1,5 @@
-const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v4-math160';
-const shell=['./','./index.html','./modules.css','./manifest.webmanifest','./192.png','./512.png','./mask.png','./180.png'];
+const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v5-study-today-intro';
+const shell=['./','./index.html','./modules.css','./study.css','./intro.css','./study-state.js','./study-ui.js','./manifest.webmanifest','./192.png','./512.png','./mask.png','./180.png'];
 const address=path=>new URL(path,scope).href;
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{

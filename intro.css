@@ -1,0 +1,73 @@
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: #590d25;
+  animation: brand-intro-exit 240ms ease-in 1080ms both;
+}
+
+.brand-ribbon {
+  position: relative;
+  width: clamp(120px, 42vw, 230px);
+  aspect-ratio: 1.65;
+}
+
+.brand-fold {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--to);
+  animation: brand-fold-open var(--duration) cubic-bezier(.36,.02,.4,1) var(--delay) both;
+}
+
+.brand-fold-first {
+  z-index: 2;
+  background: #fff3d3;
+  --from: polygon(0% 100%, 17% 100%, 17% 100%, 0% 100%);
+  --to: polygon(0% 100%, 17% 100%, 40% 20%, 23% 20%);
+  --delay: 40ms;
+  --duration: 215ms;
+}
+
+.brand-fold-second {
+  z-index: 1;
+  background: linear-gradient(140deg, #ddba7f 18%, #f7ddb3 72%);
+  --from: polygon(23% 20%, 40% 20%, 40% 20%, 23% 20%);
+  --to: polygon(23% 20%, 40% 20%, 61% 81%, 44% 81%);
+  --delay: 205ms;
+  --duration: 235ms;
+}
+
+.brand-fold-third {
+  z-index: 2;
+  background: #fff3d3;
+  --from: polygon(44% 81%, 61% 81%, 61% 81%, 44% 81%);
+  --to: polygon(44% 81%, 61% 81%, 83% 0%, 66% 0%);
+  --delay: 382ms;
+  --duration: 235ms;
+}
+
+.brand-fold-fourth {
+  z-index: 1;
+  background: linear-gradient(148deg, #eacb96 22%, #ffe9bf 82%);
+  --from: polygon(66% 0%, 83% 0%, 83% 0%, 66% 0%);
+  --to: polygon(66% 0%, 83% 0%, 100% 100%, 83% 100%);
+  --delay: 560ms;
+  --duration: 230ms;
+}
+
+@keyframes brand-fold-open {
+  from { clip-path: var(--from); }
+  to { clip-path: var(--to); }
+}
+
+@keyframes brand-intro-exit {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro { display: none; }
+}

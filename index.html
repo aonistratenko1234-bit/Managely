@@ -3,9 +3,26 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:970px;background:#f6f3ef;color:#232329;font:17px/1.6 system-ui;padding:20px}header{background:#59172c;color:white;border-radius:22px;padding:clamp(20px,4vw,40px);margin-bottom:18px}h1{font:normal clamp(32px,6vw,58px) Georgia;margin:12px 0}h2{font:normal clamp(24px,4vw,34px)/1.2 Georgia}h3,b,a{color:#7b203b}small{font-size:12px;letter-spacing:1.6px;font-weight:700}button,select,input{font:inherit;font-size:16px;background:white;border:1px solid #d5c9c4;border-radius:11px;padding:10px 14px;cursor:pointer;max-width:100%;color:inherit;margin:3px 3px 3px 0}button:hover,.on{background:#76203d;color:white}nav{display:flex;flex-wrap:wrap;margin:8px 0}input{width:100%;cursor:text}article,details{background:white;border-radius:15px;margin:10px 0;padding:clamp(13px,3vw,26px)}details details{background:#f6f3ef;padding:14px}summary{cursor:pointer;font-weight:600}summary::marker{color:#862242}aside{background:#f5eee4;padding:18px;border-left:3px solid #b48549;border-radius:4px}p{margin:13px 0}section>details[open]{border:1px solid #cfa8af}.talk{background:#e8f2ed;border-radius:12px;padding:16px}.talk b{color:#205446}footer{margin:32px 0;color:#6b6161;font-size:15px}a{display:block;padding:5px}button.option{display:block;width:100%;text-align:left;margin:12px 0}button:disabled{color:#232329}progress{width:100%;accent-color:#73203a}label{display:block;margin:10px 0}input[type=checkbox]{width:auto;accent-color:#73203a} @media(max-width:550px){body{padding:10px;font-size:16px}button{padding:9px}select{width:100%}}
 header{position:relative;background:radial-gradient(ellipse at 100% 100%,#8d344a,transparent 65%),#501329}header button{background:#ffffff18;color:white;border-color:#ffffff55;font-size:14px}header progress{height:8px;accent-color:#e7bf8c}#stats{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:14px;margin-top:22px;gap:6px}#guide{color:#362931;font-size:16px}nav button{flex:auto}summary{cursor:pointer}body{overflow-wrap:anywhere}button:focus-visible,summary:focus-visible{outline:3px solid #d59a52}#subjects button[aria-pressed=true]{background:#76203d;border-color:#fff}.response-plan ol{padding-left:24px;margin:6px 0 0}.response-plan li+li{margin-top:5px}</style>
-<header><small id="subjectTitle">MANAGELY　 /　 ОБЩИЙ МЕНЕДЖМЕНТ</small><h1>Подготовка к семинару</h1><span id="ticketCount"></span><div id="subjects" role="group" aria-label="Предметы"></div><div id="stats"><span id="score"></span><span id="ready">Проверяем офлайн-доступ…</span></div><progress id="done" max="50" value="0"></progress><br><button id="install">Установить приложение</button><button id="share">Поделиться</button><div id="guide" hidden><details open><summary>Как установить</summary><p>На компьютере открой сайт в Chrome или Edge и нажми значок установки в адресной строке либо выбери установку в меню. В Safari на Mac выбери «Файл» → «Добавить в Dock», если пункт доступен.</p><p>На iPhone или iPad открой в Safari и выбери «Поделиться» → «На экран Домой». На Android в Chrome открой меню ⋮ → «Установить приложение» или «Добавить на главный экран».</p>После установки открой приложение с интернетом и дождись отметки о готовности. Прогресс хранится на этом устройстве в текущем браузере или приложении.</details></div></header>
-<div id="moduleRail" class="module-rail" role="group" aria-label="Модули"></div><nav id="modes"><button onclick="mode(0)">Конспект</button><button onclick="mode(1)">Квиз</button><button onclick="mode(2)">Устный билет</button><button onclick="mode(3)">На повтор</button><button onclick="mode(4)">Прогресс</button></nav>
-<main aria-busy="true"><article>Загружаем билеты…</article></main><footer>Учебные карточки для подготовки к семинару. Примеры и уточнения составлены для тренировки. В каждом разделе можно отметить вопросы для повтора. Отметки сохраняются в этом браузере, если он разрешает локальное хранение.<details id="managementResources"><summary>Ресурсы по менеджменту</summary><a href="https://stepik.org/course/65474/promo">Stepik · Менеджмент на русском</a><a href="https://openstax.org/details/books/principles-management">OpenStax · Principles of Management</a><a href="https://www.consultant.ru/document/cons_doc_LAW_5142/">ГК РФ · часть первая, статьи 2 и 50</a><a href="https://www.agilebusiness.org/resource/what-is-moscow-prioritization/">Agile Business Consortium · MoSCoW</a><a href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a></details></footer>
+<link rel="stylesheet" href="./study.css">
+<link rel="stylesheet" href="./intro.css">
+<div class="brand-intro" aria-hidden="true">
+  <div class="brand-ribbon">
+    <i class="brand-fold brand-fold-first"></i>
+    <i class="brand-fold brand-fold-second"></i>
+    <i class="brand-fold brand-fold-third"></i>
+    <i class="brand-fold brand-fold-fourth"></i>
+  </div>
+</div>
+<header><small id="subjectTitle">MANAGELY　 /　 ОБЩИЙ МЕНЕДЖМЕНТ</small><h1>Подготовка к семинару</h1><span id="ticketCount"></span><div id="subjects" role="group" aria-label="Предметы"></div><div id="stats"><span id="score"></span><span id="ready">Проверяем офлайн-доступ…</span></div><progress id="done" max="50" value="0"></progress><br><button id="themeToggle" type="button" aria-label="Переключить тему">Тёмная тема</button><button id="install">Установить приложение</button><button id="share">Поделиться</button><div id="guide" hidden><details open><summary>Как установить</summary><p>На компьютере открой сайт в Chrome или Edge и нажми значок установки в адресной строке либо выбери установку в меню. В Safari на Mac выбери «Файл» → «Добавить в Dock», если пункт доступен.</p><p>На iPhone или iPad открой в Safari и выбери «Поделиться» → «На экран Домой». На Android в Chrome открой меню ⋮ → «Установить приложение» или «Добавить на главный экран».</p>После установки открой приложение с интернетом и дождись отметки о готовности. Прогресс хранится на этом устройстве в текущем браузере или приложении.</details></div></header>
+<div id="moduleRail" class="module-rail" role="group" aria-label="Модули"></div><nav id="modes" aria-label="Режимы подготовки">
+<button data-mode="5" onclick="mode(5)">Учу сегодня</button>
+<button data-mode="6" onclick="mode(6)">Учить</button>
+<button data-mode="7" onclick="mode(7)">Тест</button>
+<button data-mode="8" onclick="mode(8)">Спринт</button>
+<button data-mode="0" onclick="mode(0)">Вопросы</button>
+<button data-mode="4" onclick="mode(4)">Прогресс</button>
+</nav>
+<p id="storageNotice" class="storage-notice" role="status" hidden></p><main aria-busy="true"><article>Загружаем билеты…</article></main><footer>Учебные карточки для подготовки к семинару. Примеры и уточнения составлены для тренировки. В каждом разделе можно отметить вопросы для повтора. Отметки сохраняются в этом браузере, если он разрешает локальное хранение.<details id="managementResources"><summary>Ресурсы по менеджменту</summary><a href="https://stepik.org/course/65474/promo">Stepik · Менеджмент на русском</a><a href="https://openstax.org/details/books/principles-management">OpenStax · Principles of Management</a><a href="https://www.consultant.ru/document/cons_doc_LAW_5142/">ГК РФ · часть первая, статьи 2 и 50</a><a href="https://www.agilebusiness.org/resource/what-is-moscow-prioritization/">Agile Business Consortium · MoSCoW</a><a href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a></details></footer>
 <script type="application/json" id="subject-registry">
 {
   "management": {
@@ -105,7 +122,7 @@ function moduleCard(id,name,icon,progress){
  button.type='button';button.className='module-card';button.dataset.module=id;button.setAttribute('aria-pressed',String(active));
  const bar=progress?'<div class="module-meter"><span style="width:'+progress.percent+'%;background:'+progress.color+'"></span></div><small>'+progress.percent+'%'+(progress.percent===100?' ✓':'')+'</small>':'';
  button.innerHTML='<span>'+esc(icon)+' '+esc(name)+'</span>'+bar;
- button.onclick=()=>{selectedModule=id;renderModules();mode(modeIndex===4?0:modeIndex);};
+ button.onclick=()=>{selectedModule=id;renderModules();mode([0,2,3].includes(modeIndex)?modeIndex:0);};
  return button;
 }
 function renderModules(){
@@ -116,11 +133,7 @@ function renderModules(){
  if(focus!==null)Array.from(rail.children).find(button=>button.dataset.module===focus)?.focus({preventScroll:true});
 }
 function stats(){
- const all=moduleStats(),done=all.reduce((sum,m)=>sum+m.done,0);
- const weighted=Math.round(100*all.reduce((sum,m)=>sum+m.weight*m.fraction,0));
- const countPercent=Math.round(100*done/rows.length);
- el('done').value=weighted;
- el('score').textContent='Изучено '+done+' из '+rows.length+' ('+countPercent+'%) · С учётом весов '+weighted+'%';
+ studyUI.displayReady();
  renderModules();
 }
 function renderProgress(){
@@ -132,16 +145,28 @@ function renderProgress(){
   offset=end;return fill;
  });
  const priority=all.slice().sort((a,b)=>b.weight*(1-b.fraction)-a.weight*(1-a.fraction)).find(m=>m.fraction<1);
- o.innerHTML='<article><h2>Прогресс</h2><div class="progress-layout"><div class="module-chart" role="img" aria-label="Освоенная доля каждого модуля с учётом веса" style="background:conic-gradient('+slices.join(',')+')"></div><ul class="module-legend">'
+ o.innerHTML='<article><h2>Прогресс</h2><p>Готовность к семинару учитывает вес модуля, успешные повторы и просрочку. Диаграмма показывает, сколько билетов отмечено изученными.</p><div class="progress-layout"><div class="module-chart" role="img" aria-label="Освоенная доля каждого модуля с учётом веса" style="background:conic-gradient('+slices.join(',')+')"></div><ul class="module-legend">'
   +all.map((m,i)=>'<li><span class="legend-dot" style="background:'+palette[i%palette.length]+'"></span><b>'+esc(m.name)+'</b> · '+m.done+'/'+m.total+' · '+m.percent+'% · вес '+Math.round(m.weight*100)+'%</li>').join('')
   +'</ul></div><p>'+(priority?'Начните с модуля «'+esc(priority.name)+'». Его вес в тренажёре — '+Math.round(priority.weight*100)+'%.':'Все модули пройдены.')+'</p><button id="resetProgress" type="button">Сбросить прогресс</button></article>';
  el('resetProgress').onclick=()=>{
   if(!confirm('Сбросить изученные билеты и отметки на повтор для предмета «'+SUBJECT_REGISTRY[activeSubject].name+'»?'))return;
-  studied.clear();marked.clear();saveProgress('done');saveProgress('study');stats();renderProgress();
+  studied.clear();marked.clear();studyUI.clearSubject();saveProgress('done');saveProgress('study');stats();renderProgress();
  };
+ studyUI.progressExtras();
 }
-function study(n,on){if(on)studied.add(n);else studied.delete(n);saveProgress('done');stats();let badge=el('badge'+n);if(badge)badge.textContent=on?'✓ ':''}
-function mark(n,on){if(on)marked.add(n);else marked.delete(n);saveProgress('study')}
+function study(n,on){
+ if(on)studied.add(n);else studied.delete(n);
+ saveProgress('done');studyUI.markLegacy(n,on);stats();
+ const badge=el('badge'+n);
+ if(badge)badge.textContent=on?'✓ ':'';
+ const status=el('status'+n);
+ if(status)status.innerHTML=studyUI.statusChip(byNumber.get(n));
+}
+function mark(n,on){
+ if(on){marked.add(n);studyUI.markForReview(n);}
+ else marked.delete(n);
+ saveProgress('study');
+}
 function renderSubjectSelector(){
  const group=el('subjects');
  group.replaceChildren(...Object.values(SUBJECT_REGISTRY).map(subject=>{
@@ -163,7 +188,7 @@ function validateSubject(data,id){
  if(numbers.size!==data.tickets.length||!data.tickets.every(valid))throw Error('Формат билетов');
  return data;
 }
-async function loadSubject(id){
+async function loadSubject(id,restore=false){
  if(!Object.hasOwn(SUBJECT_REGISTRY,id))return;
  const request=++loading,subject=SUBJECT_REGISTRY[id];
  el('moduleRail').replaceChildren();
@@ -185,10 +210,10 @@ async function loadSubject(id){
   el('subjectTitle').textContent='MANAGELY　 /　 '+subject.name.toUpperCase();
   el('ticketCount').textContent=rows.length+' билетов · '+(rows.reduce((sum,ticket)=>sum+followUps(ticket).length,0))+' уточняющих вопросов · '+rows.length+' задач';
   el('done').max=100;
-  el('done').setAttribute('aria-label','Освоение с учётом весов модулей');
-  loadProgress();stats();renderSubjectSelector();
+  el('done').setAttribute('aria-label','Готовность к семинару');
+  loadProgress();renderSubjectSelector();
   el('modes').querySelectorAll('button').forEach(button=>button.disabled=false);
-  mode(0);
+  studyUI.onSubject(restore);stats();
  }catch{
   if(request!==loading)return;
   o.innerHTML='<article role="alert">Не удалось загрузить билеты. Проверь подключение или доступность файла предмета.<br><button>Повторить загрузку</button></article>';
@@ -203,7 +228,7 @@ el('share').onclick=async()=>{let url=location.origin+location.pathname;try{if(n
  try{
   await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
   await Promise.race([navigator.serviceWorker.ready,new Promise((_,fail)=>setTimeout(fail,18000))]);
-  const files=['./','./index.html','./modules.css',...Object.values(SUBJECT_REGISTRY).map(s=>s.dataFile)];
+  const files=['./','./index.html','./modules.css','./study.css','./intro.css','./study-state.js','./study-ui.js',...Object.values(SUBJECT_REGISTRY).map(s=>s.dataFile)];
   if(!(await Promise.all(files.map(file=>caches.match(new URL(file,location.href))))).every(Boolean))throw Error();
   el('ready').textContent='✓ Доступно без интернета';
  }catch{el('ready').textContent='Офлайн-доступ не подтверждён'}
@@ -407,9 +432,20 @@ o.addEventListener('click',event=>{
  view.outerHTML=renderTicket(byNumber.get(Number(view.dataset.ticket)));
 });
 function jump(n){selectedModule='';renderModules();mode(0);let item=document.getElementById('t'+n);if(item){item.open=true;item.scrollIntoView()}}
-function mode(m){
+function setActiveMode(m){
  modeIndex=m;
- el('modes').querySelectorAll('button').forEach((button,i)=>{button.className=i===m?'on':'';button.setAttribute('aria-pressed',String(i===m))});
+ document.body.dataset.studyMode=String(m);
+ el('modes').querySelectorAll('button').forEach(button=>{
+  const active=Number(button.dataset.mode)===(m===1||m===2||m===3?0:m);
+  button.classList.toggle('on',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ el('moduleRail').hidden=![0,2,3].includes(m);
+}
+function mode(m){
+ setActiveMode(m);
+ studyUI.showMode(m);
+ if(m>=5)return;
  if(m===4){renderProgress();return}
  list=rows.filter(r=>!selectedModule||moduleByTicket.get(r.n)===selectedModule);
  if(m===0||m===3){
@@ -417,7 +453,7 @@ function mode(m){
    list=list.filter(r=>marked.has(r.n));
    if(!list.length){o.innerHTML='<article>В этом модуле пока нет билетов на повтор.</article>';return}
   }
-  o.innerHTML='<input aria-label="Поиск" placeholder="Номер, термин или пример" oninput="filter(this.value)">'+(m===3?'<button onclick="start(list)">Квиз по отмеченным</button>':'')+'<section></section>';
+  o.innerHTML='<input aria-label="Поиск" placeholder="Номер или текст вопроса" oninput="filter(this.value)"><div class="catalog-actions"><button type="button" data-study="random">Случайный вопрос</button><button onclick="mode(2)">Устный билет</button><button onclick="mode(3)">На повтор</button></div>'+(m===3?'<button onclick="start(list)">Квиз по отмеченным</button>':'')+'<section></section>';
   filter('');return;
  }
  if(m===1){start(list);return}
@@ -429,7 +465,7 @@ function mode(m){
   +(item?'<aside>'+esc(item.question)+'</aside>':'')+'<details><summary>Сверить с разбором</summary>'+renderTicket(ticket)
   +'</details><button onclick="mode(2)">Другой билет →</button></article>';
 }
-function filter(s){s=s.trim().toLowerCase().replaceAll('ё','е');o.querySelector('section').innerHTML=list.filter(r=>/^\d+$/.test(s)?r.n===Number(s):JSON.stringify(r).toLowerCase().replaceAll('ё','е').includes(s)).map(r=>'<details id=t'+r.n+'><summary><span id=badge'+r.n+'>'+(studied.has(r.n)?'✓ ':'')+'</span>'+r.n+'. '+esc(r.title)+'</summary>'+renderTicket(r)+'</details>').join('')||'Совпадений нет'}
+function filter(s){s=s.trim().toLowerCase().replaceAll('ё','е');o.querySelector('section').innerHTML=list.filter(r=>/^\d+$/.test(s)?r.n===Number(s):[r.title,r.t,r.prompt].filter(Boolean).join(' ').toLowerCase().replaceAll('ё','е').includes(s)).map(r=>'<details id=t'+r.n+'><summary><span id=badge'+r.n+'>'+(studied.has(r.n)?'✓ ':'')+'</span>'+r.n+'. ' +esc(r.title)+' <span id="status'+r.n+'">'+studyUI.statusChip(r)+'</span></summary>'+renderTicket(r)+'</details>').join('')||'Совпадений нет'}
 function ticketQuiz(ticket){
  if(ticket.quiz)return ticket.quiz;
  if(ticket.type==='case_analysis')return {question:ticket.prompt,options:ticket.options,correct:ticket.correct,explanation:ticket.answer};
@@ -455,6 +491,10 @@ function checkAnswer(i){
  o.querySelector('section').innerHTML='<b>'+(ok?'Верно':'Ошибка. Тема добавлена на повтор')+' · '+r.n+'. '+esc(r.t)+'</b><p>'+esc(ticketQuiz(r).explanation)
   +'</p><details><summary>Подробный разбор</summary>'+renderTicket(r)+'</details><button class="on" onclick="ask()">Дальше →</button>';
 }
+</script>
+<script src="./study-state.js"></script>
+<script src="./study-ui.js"></script>
+<script>
 renderSubjectSelector();
-loadSubject(Object.keys(SUBJECT_REGISTRY)[0]);
+loadSubject(studyUI.selectedStart(),true);
 </script></html>
