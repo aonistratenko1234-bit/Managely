@@ -1,4 +1,4 @@
-const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v5-study-today-intro';
+const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v6-session';
 const shell=['./','./index.html','./modules.css','./study.css','./intro.css','./study-state.js','./study-ui.js','./manifest.webmanifest','./192.png','./512.png','./mask.png','./180.png'];
 const address=path=>new URL(path,scope).href;
 
