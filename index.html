@@ -22,7 +22,7 @@ header{position:relative;background:radial-gradient(ellipse at 100% 100%,#8d344a
 <button data-mode="0" onclick="mode(0)">Вопросы</button>
 <button data-mode="4" onclick="mode(4)">Прогресс</button>
 </nav>
-<p id="storageNotice" class="storage-notice" role="status" hidden></p><main aria-busy="true"><article>Загружаем билеты…</article></main><footer>Учебные карточки для подготовки к семинару. Примеры и уточнения составлены для тренировки. В каждом разделе можно отметить вопросы для повтора. Отметки сохраняются в этом браузере, если он разрешает локальное хранение.<details id="managementResources"><summary>Ресурсы по менеджменту</summary><a href="https://stepik.org/course/65474/promo">Stepik · Менеджмент на русском</a><a href="https://openstax.org/details/books/principles-management">OpenStax · Principles of Management</a><a href="https://www.consultant.ru/document/cons_doc_LAW_5142/">ГК РФ · часть первая, статьи 2 и 50</a><a href="https://www.agilebusiness.org/resource/what-is-moscow-prioritization/">Agile Business Consortium · MoSCoW</a><a href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a></details></footer>
+<p id="storageNotice" class="storage-notice" role="status" hidden></p><main aria-busy="true"><article>Загружаем билеты…</article></main><footer>Учебные карточки для подготовки к сессии. Примеры и уточнения составлены для тренировки. В каждом разделе можно отметить вопросы для повтора. Отметки сохраняются в этом браузере, если он разрешает локальное хранение.<details id="managementResources"><summary>Ресурсы по менеджменту</summary><a href="https://stepik.org/course/65474/promo">Stepik · Менеджмент на русском</a><a href="https://openstax.org/details/books/principles-management">OpenStax · Principles of Management</a><a href="https://www.consultant.ru/document/cons_doc_LAW_5142/">ГК РФ · часть первая, статьи 2 и 50</a><a href="https://www.agilebusiness.org/resource/what-is-moscow-prioritization/">Agile Business Consortium · MoSCoW</a><a href="https://www.strategyzer.com/library/the-business-model-canvas">Strategyzer · Business Model Canvas</a></details></footer>
 <script type="application/json" id="subject-registry">
 {
   "management": {
@@ -145,7 +145,7 @@ function renderProgress(){
   offset=end;return fill;
  });
  const priority=all.slice().sort((a,b)=>b.weight*(1-b.fraction)-a.weight*(1-a.fraction)).find(m=>m.fraction<1);
- o.innerHTML='<article><h2>Прогресс</h2><p>Готовность к семинару учитывает вес модуля, успешные повторы и просрочку. Диаграмма показывает, сколько билетов отмечено изученными.</p><div class="progress-layout"><div class="module-chart" role="img" aria-label="Освоенная доля каждого модуля с учётом веса" style="background:conic-gradient('+slices.join(',')+')"></div><ul class="module-legend">'
+ o.innerHTML='<article><h2>Прогресс</h2><p>Готовность к сессии учитывает вес модуля, успешные повторы и просрочку. Диаграмма показывает, сколько билетов отмечено изученными.</p><div class="progress-layout"><div class="module-chart" role="img" aria-label="Освоенная доля каждого модуля с учётом веса" style="background:conic-gradient('+slices.join(',')+')"></div><ul class="module-legend">'
   +all.map((m,i)=>'<li><span class="legend-dot" style="background:'+palette[i%palette.length]+'"></span><b>'+esc(m.name)+'</b> · '+m.done+'/'+m.total+' · '+m.percent+'% · вес '+Math.round(m.weight*100)+'%</li>').join('')
   +'</ul></div><p>'+(priority?'Начните с модуля «'+esc(priority.name)+'». Его вес в тренажёре — '+Math.round(priority.weight*100)+'%.':'Все модули пройдены.')+'</p><button id="resetProgress" type="button">Сбросить прогресс</button></article>';
  el('resetProgress').onclick=()=>{
@@ -207,10 +207,10 @@ async function loadSubject(id,restore=false){
   document.querySelectorAll('footer details[id]').forEach(panel=>panel.hidden=panel.id!==subject.resourcePanel);
   document.title='Managely · '+subject.shortName+' • '+rows.length+' билетов';
   document.querySelector('meta[name=theme-color]').content=subject.themeColor;
-  el('subjectTitle').textContent='MANAGELY　 · '+subject.name.toUpperCase();
+  el('subjectTitle').textContent='MANAGELY · '+subject.name.toUpperCase();
   el('ticketCount').textContent=rows.length+' билетов · '+(rows.reduce((sum,ticket)=>sum+followUps(ticket).length,0))+' уточняющих вопросов · '+rows.length+' задач';
   el('done').max=100;
-  el('done').setAttribute('aria-label','Готовность к семинару');
+  el('done').setAttribute('aria-label','Готовность к сессии');
   loadProgress();renderSubjectSelector();
   el('modes').querySelectorAll('button').forEach(button=>button.disabled=false);
   studyUI.onSubject(restore);stats();

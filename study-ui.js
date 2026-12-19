@@ -101,7 +101,7 @@
     const count=rows.filter(t=>studied.has(t.n)).length;
     const ready=weighted>=1?100:Math.min(99,Math.round(100*weighted));
     el('done').value=ready;
-    el('score').textContent='Готовность к семинару '+ready+'% · Изучено '+count+' из '+rows.length;
+    el('score').textContent='Готовность к сессии '+ready+'% · Изучено '+count+' из '+rows.length;
   }
   function statusChip(ticket) {
     const status=engine.status(data().items[ticket.n]);
