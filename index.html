@@ -207,7 +207,7 @@ async function loadSubject(id,restore=false){
   document.querySelectorAll('footer details[id]').forEach(panel=>panel.hidden=panel.id!==subject.resourcePanel);
   document.title='Managely · '+subject.shortName+' • '+rows.length+' билетов';
   document.querySelector('meta[name=theme-color]').content=subject.themeColor;
-  el('subjectTitle').textContent='MANAGELY　 /　 '+subject.name.toUpperCase();
+  el('subjectTitle').textContent='MANAGELY　 · '+subject.name.toUpperCase();
   el('ticketCount').textContent=rows.length+' билетов · '+(rows.reduce((sum,ticket)=>sum+followUps(ticket).length,0))+' уточняющих вопросов · '+rows.length+' задач';
   el('done').max=100;
   el('done').setAttribute('aria-label','Готовность к семинару');
