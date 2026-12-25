@@ -1,5 +1,5 @@
-const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v6-session';
-const shell=['./','./index.html','./modules.css','./study.css','./intro.css','./study-state.js','./study-ui.js','./manifest.webmanifest','./192.png','./512.png','./mask.png','./180.png'];
+const scope=self.registration.scope,prefix='managely-registry:'+scope+':',key=prefix+'v7-security';
+const shell=['./','./index.html','./modules.css','./study.css','./intro.css','./app.js','./boot.js','./study-state.js','./study-ui.js','./manifest.webmanifest','./192.png','./512.png','./mask.png','./180.png'];
 const address=path=>new URL(path,scope).href;
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -38,7 +38,7 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET'||!u.href.startsWith(scope))return;
  event.respondWith((async()=>{
   const cache=await caches.open(key);
-  const cached=await cache.match(request,{ignoreSearch:true});
+  const cached=await cache.match(request);
   return cached||fetch(request);
  })());
 });
